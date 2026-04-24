@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRY OUT CAT SELEKSI POLRI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root { --navy: #000033; --gold: #D4AF37; }
+        body { background-color: #f8fafc; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .bg-navy { background-color: var(--navy); }
+        .text-gold { color: var(--gold); }
+        .border-gold { border-color: var(--gold); }
+        .card-menu:hover { transform: translateY(-5px); transition: 0.3s; }
+    </style>
+</head>
+<body>
+
+<div id="login-overlay" class="fixed inset-0 bg-navy z-50 flex items-center justify-center p-4">
+    <div class="bg-white p-8 rounded-2xl shadow-2xl w-full max-w-md border-t-8 border-gold">
+        <div class="text-center mb-6">
+            <h2 class="text-2xl font-bold text-slate-800">LOGIN PESERTA</h2>
+            <p class="text-sm text-slate-500">Masukkan Password untuk Mengakses Menu</p>
+        </div>
+        <input type="password" id="pass-input" class="w-full p-3 border border-slate-300 rounded-lg mb-4 focus:outline-none focus:ring-2 focus:ring-blue-900" placeholder="Password">
+        <button onclick="checkLogin()" class="w-full bg-navy text-gold font-bold p-3 rounded-lg hover:bg-slate-800 transition">MASUK</button>
+        <p id="login-msg" class="text-red-500 text-sm mt-3 text-center"></p>
+    </div>
+</div>
+
+<div id="main-content" class="hidden">
+    <header class="bg-navy text-white p-6 shadow-lg border-b-4 border-gold text-center">
+        <h1 class="text-2xl md:text-3xl font-extrabold tracking-wider">TRY OUT CAT SELEKSI POLRI</h1>
+        <p class="text-gold text-sm font-semibold mt-1">Persona Research & Consulting</p>
+    </header>
+
+    <div class="max-w-5xl mx-auto p-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <a href="kecerdasan_verbal_spasial.html" class="card-menu bg-white p-6 rounded-xl shadow-md border-l-4 border-gold flex items-center space-x-4">
+            <div class="bg-slate-100 p-4 rounded-full text-navy"><i class="fas fa-brain fa-2x"></i></div>
+            <div><h3 class="font-bold">Kecerdasan Verbal & Spasial</h3><p class="text-xs text-slate-500">Tes Kemampuan Logika</p></div>
+        </a>
+
+        <a href="kecerdasan3.html" class="card-menu bg-white p-6 rounded-xl shadow-md border-l-4 border-gold flex items-center space-x-4">
+            <div class="bg-slate-100 p-4 rounded-full text-navy"><i class="fas fa-lightbulb fa-2x"></i></div>
+            <div><h3 class="font-bold">Kecerdasan Umum 3</h3><p class="text-xs text-slate-500">Variasi Soal Kecerdasan</p></div>
+        </a>
+
+        <a href="teskepribadian_sssts1.html" class="card-menu bg-white p-6 rounded-xl shadow-md border-l-4 border-gold flex items-center space-x-4">
+            <div class="bg-slate-100 p-4 rounded-full text-navy"><i class="fas fa-user-check fa-2x"></i></div>
+            <div><h3 class="font-bold">Tes Kepribadian</h3><p class="text-xs text-slate-500">Advanced Likert Assessment</p></div>
+        </a>
+
+        <a href="tkp4.html" class="card-menu bg-white p-6 rounded-xl shadow-md border-l-4 border-gold flex items-center space-x-4">
+            <div class="bg-slate-100 p-4 rounded-full text-navy"><i class="fas fa-users-cog fa-2x"></i></div>
+            <div><h3 class="font-bold">CAT TKP 50 FULL</h3><p class="text-xs text-slate-500">Tes Karakteristik Pribadi</p></div>
+        </a>
+
+        <a href="passhand_a1.html" class="card-menu bg-white p-6 rounded-xl shadow-md border-l-4 border-gold flex items-center space-x-4">
+            <div class="bg-slate-100 p-4 rounded-full text-navy"><i class="fas fa-hand-paper fa-2x"></i></div>
+            <div><h3 class="font-bold">PASS HAND A1</h3><p class="text-xs text-slate-500">Kesehatan Jiwa / Kepribadian</p></div>
+        </a>
+
+        <a href="passhand_a4.html" class="card-menu bg-white p-6 rounded-xl shadow-md border-l-4 border-gold flex items-center space-x-4">
+            <div class="bg-slate-100 p-4 rounded-full text-navy"><i class="fas fa-file-signature fa-2x"></i></div>
+            <div><h3 class="font-bold">PASS HAND 4</h3><p class="text-xs text-slate-500">Asesmen Lanjutan</p></div>
+        </a>
+
+        <a href="huruf_adv_3.html" class="card-menu bg-white p-6 rounded-xl shadow-md border-l-4 border-gold flex items-center space-x-4">
+            <div class="bg-slate-100 p-4 rounded-full text-navy"><i class="fas fa-eye fa-2x"></i></div>
+            <div><h3 class="font-bold">Tes Kecermatan (Advanced)</h3><p class="text-xs text-slate-500">Fokus & Ketelitian Tinggi</p></div>
+        </a>
+
+        <a href="huruf_mudah_2.html" class="card-menu bg-white p-6 rounded-xl shadow-md border-l-4 border-gold flex items-center space-x-4">
+            <div class="bg-slate-100 p-4 rounded-full text-navy"><i class="fas fa-check-double fa-2x"></i></div>
+            <div><h3 class="font-bold">Tes Kecermatan (Basic)</h3><p class="text-xs text-slate-500">Latihan Ketelitian Dasar</p></div>
+        </a>
+    </div>
+
+    <footer class="text-center p-8 text-slate-400 text-sm">
+        &copy; 2026 Persona Research & Consulting. All Rights Reserved.
+    </footer>
+</div>
+
+<script>
+    const CONFIG = {
+        pass: "rian2008",
+        maxDevices: 3,
+        expiryDays: 7
+    };
+
+    function getDeviceId() {
+        let id = localStorage.getItem('prc_device_id');
+        if (!id) {
+            id = 'dev_' + Math.random().toString(36).substr(2, 9);
+            localStorage.setItem('prc_device_id', id);
+        }
+        return id;
+    }
+
+    function checkLogin() {
+        const input = document.getElementById('pass-input').value;
+        const msg = document.getElementById('login-msg');
+        
+        if (input !== CONFIG.pass) {
+            msg.innerText = "Password salah!";
+            return;
+        }
+
+        let cloudData = JSON.parse(localStorage.getItem('prc_cloud_sync')) || { devices: [], expiry: null };
+        const myId = getDeviceId();
+
+        // Cek apakah device sudah terdaftar
+        if (!cloudData.devices.includes(myId)) {
+            if (cloudData.devices.length >= CONFIG.maxDevices) {
+                msg.innerText = "Batas maksimal 3 device tercapai!";
+                return;
+            }
+            cloudData.devices.push(myId);
+            
+            // Logika Expired: Jika ini device ke-2, set expiry 7 hari dari sekarang
+            if (cloudData.devices.length === 2 && !cloudData.expiry) {
+                const expiryDate = new Date();
+                expiryDate.setDate(expiryDate.getDate() + CONFIG.expiryDays);
+                cloudData.expiry = expiryDate.getTime();
+            }
+        }
+
+        // Cek Expired
+        if (cloudData.expiry && new Date().getTime() > cloudData.expiry) {
+            msg.innerText = "Masa akses (7 hari) telah habis!";
+            localStorage.removeItem('prc_session');
+            return;
+        }
+
+        // Simpan Status
+        localStorage.setItem('prc_cloud_sync', JSON.stringify(cloudData));
+        localStorage.setItem('prc_session', 'active');
+        showMain();
+    }
+
+    function showMain() {
+        document.getElementById('login-overlay').style.display = 'none';
+        document.getElementById('main-content').classList.remove('hidden');
+    }
+
+    // Auto-login check
+    window.onload = () => {
+        const session = localStorage.getItem('prc_session');
+        const cloudData = JSON.parse(localStorage.getItem('prc_cloud_sync'));
+        
+        if (session === 'active' && cloudData) {
+            if (cloudData.expiry && new Date().getTime() > cloudData.expiry) {
+                localStorage.removeItem('prc_session');
+            } else {
+                showMain();
+            }
+        }
+    };
+</script>
+
+</body>
+</html>
